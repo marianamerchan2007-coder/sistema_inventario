@@ -21,6 +21,7 @@ try {
     );
 
     $conexion->exec("SET time_zone = '-05:00'");
+    $conexion->exec("SET SESSION sql_mode = (SELECT REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''))");
 
 } catch (PDOException $e) {
     die("Error de conexión");
