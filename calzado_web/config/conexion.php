@@ -10,7 +10,7 @@ $password = getenv('ADMIN_DB_PASSWORD');
 try {
 
     $conexion = new PDO(
-        "mysql:host=$host;port=$port;dbname=$dbname;charset=utf8",
+        "mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4",
         $user,
         $password,
         [
@@ -24,5 +24,6 @@ try {
     $conexion->exec("SET SESSION sql_mode = (SELECT REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''))");
 
 } catch (PDOException $e) {
-    die("Error de conexión");
+    error_log("Error de conexión - Administrador: " . $e->getMessage());
+    die("No fue posible conectar con el sistema. Por favor, comunícate con el administrador del sistema.");
 }
